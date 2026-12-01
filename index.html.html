@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Contact</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --tag-bg: #eff6ff;
+      --tag-text: #1e40af;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navigation */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Products Section */
+    .products-section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-header h1,
+    .section-header h2 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card[hidden] {
+      display: none;
+    }
+
+    .product-thumb {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .thumb-a { background: linear-gradient(135deg, #2563eb, #1e40af); }
+    .thumb-b { background: linear-gradient(135deg, #0d9488, #115e59); }
+    .thumb-c { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .thumb-d { background: linear-gradient(135deg, #d97706, #92400e); }
+
+    .product-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tag {
+      align-self: flex-start;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 0.925rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Contact Us Section */
+    .contact-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 40px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .contact-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .contact-list li strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-list a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #0f766e;
+      min-height: 1.4em;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 36px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">Storefront</a>
+      <nav aria-label="Primary">
+        <a href="#products">Products</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1>Our Products</h1>
+            <p>Browse our current lineup and filter by category.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="hardware">Hardware</button>
+            <button type="button" class="filter-btn" data-filter="software">Software</button>
+            <button type="button" class="filter-btn" data-filter="accessories">Accessories</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-category="hardware">
+            <div>
+              <div class="product-thumb thumb-a">Edge Sensor Node v2</div>
+              <div class="product-body">
+                <span class="tag">Hardware</span>
+                <h2 class="product-title">Edge Sensor Node v2</h2>
+                <p class="product-desc">Compact low-power telemetry unit with dual-band connectivity and onboard diagnostics.</p>
+              </div>
+            </div>
+            <div class="product-body" style="padding-top: 0;">
+              <div class="product-footer">
+                <span class="price">$149.00</span>
+                <a href="#contact" class="btn inquire-btn" data-product="Edge Sensor Node v2">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="software">
+            <div>
+              <div class="product-thumb thumb-b">SyncFlow Pro License</div>
+              <div class="product-body">
+                <span class="tag">Software</span>
+                <h2 class="product-title">SyncFlow Pro License</h2>
+                <p class="product-desc">Local-first data pipeline and automated workflow runner for teams and labs.</p>
+              </div>
+            </div>
+            <div class="product-body" style="padding-top: 0;">
+              <div class="product-footer">
+                <span class="price">$79.00</span>
+                <a href="#contact" class="btn inquire-btn" data-product="SyncFlow Pro License">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="accessories">
+            <div>
+              <div class="product-thumb thumb-c">USB-C Braided Dock</div>
+              <div class="product-body">
+                <span class="tag">Accessories</span>
+                <h2 class="product-title">USB-C Braided Dock</h2>
+                <p class="product-desc">Aluminum multi-port hub with 100W pass-through charging, HDMI, and Gigabit Ethernet.</p>
+              </div>
+            </div>
+            <div class="product-body" style="padding-top: 0;">
+              <div class="product-footer">
+                <span class="price">$59.00</span>
+                <a href="#contact" class="btn inquire-btn" data-product="USB-C Braided Dock">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="hardware">
+            <div>
+              <div class="product-thumb thumb-d">Desk Bench Power Supply</div>
+              <div class="product-body">
+                <span class="tag">Hardware</span>
+                <h2 class="product-title">Desk Bench Power Supply</h2>
+                <p class="product-desc">Regulated variable DC power module with clear digital readout and over-current protection.</p>
+              </div>
+            </div>
+            <div class="product-body" style="padding-top: 0;">
+              <div class="product-footer">
+                <span class="price">$119.00</span>
+                <a href="#contact" class="btn inquire-btn" data-product="Desk Bench Power Supply">Inquire</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Contact Us</h2>
+            <p>Have a question about pricing, bulk orders, or technical specs? Reach out directly.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Direct Contact Details</h3>
+            <ul class="contact-list">
+              <li>
+                <strong>Phone</strong>
+                <a href="tel:+902125550194">+90 (212) 555-0194</a>
+              </li>
+              <li>
+                <strong>Sales &amp; General Email</strong>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+              </li>
+              <li>
+                <strong>Support Email</strong>
+                <a href="mailto:support@example.com">support@example.com</a>
+              </li>
+              <li>
+                <strong>Office Address</strong>
+                <span>124 Innovation Street, Suite 400, Istanbul, Türkiye</span>
+              </li>
+              <li>
+                <strong>Business Hours</strong>
+                <span>Mon–Fri, 09:00–18:00 TRT</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <h3>Send a Message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text" required placeholder="Alex Morgan" />
+              </div>
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input id="email" name="email" type="email" required placeholder="alex@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number (Optional)</label>
+                <input id="phone" name="phone" type="tel" placeholder="+90 555 000 0000" />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell us which product you are interested in..."></textarea>
+              </div>
+              <button type="submit" class="btn">Send Message</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <footer>
+          <p>&copy; <span id="year"></span> Storefront. All rights reserved.</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Category filtering
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".product-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.hidden = !match;
+        });
+      });
+    });
+
+    // Pre-fill inquiry message when clicking "Inquire" on a product
+    const messageInput = document.getElementById("message");
+    document.querySelectorAll(".inquire-btn").forEach((link) => {
+      link.addEventListener("click", () => {
+        const productName = link.dataset.product;
+        messageInput.value = `Hello, I would like more information about: ${productName}.`;
+        messageInput.focus();
+      });
+    });
+
+    // Demo form submission handler
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formStatus.textContent = "Thanks! Your message has been prepared. Connect this form to your backend or email handler to send live.";
+      contactForm.reset();
+    });
+
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
